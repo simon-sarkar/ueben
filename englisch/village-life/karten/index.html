@@ -1,0 +1,48 @@
+<!doctype html>
+<html translate="no" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Flashcards: Village life</title>
+<link rel="stylesheet" href="../../../basis/stil.css">
+</head>
+<body data-zufall="frei">
+<main class="seite" id="app"></main>
+<script src="../../../basis/kern.js"></script>
+<script src="../../../basis/kartei.js"></script>
+<script>
+(function () {
+  "use strict";
+  /* je Wort zwei Karten: Englisch → Deutsch und Deutsch → Englisch; l = zusätzlich erlaubte Antworten beim Tippen */
+  const W = [
+    { en: "teenager", de: "Teenager, Jugendlicher", satz: "a teenager of fifteen" },
+    { en: "economy", de: "Wirtschaft", satz: "the German economy" },
+    { en: "to grow (grew, grown)", de: "wachsen, anbauen, züchten", satz: "to grow vegetables", l: ["grow", "to grow"] },
+    { en: "…-year-old", de: "…-jährig, … Jahre alt", satz: "a twelve-year-old girl", l: ["year-old", "-year-old"] },
+    { en: "farming", de: "Landwirtschaft, Ackerbau", satz: "Farming needs good weather." },
+    { en: "sustainable", de: "nachhaltig", satz: "sustainable energy from the sun" },
+    { en: "fertiliser", de: "Dünger", satz: "fertiliser for the garden" },
+    { en: "crop", de: "Feldfrucht, Ernte", satz: "a good crop of apples" },
+    { en: "to damage", de: "beschädigen, schaden", satz: "to damage a car", l: ["damage"] },
+    { en: "soil", de: "Boden, Erde", satz: "wet soil after the rain" },
+    { en: "sanitation", de: "sanitäre Anlagen", satz: "a town with good sanitation" },
+    { en: "toilet", de: "Toilette", satz: "a public toilet" },
+    { en: "to pollute", de: "verschmutzen", satz: "to pollute the air", l: ["pollute"] },
+    { en: "drinking water", de: "Trinkwasser", satz: "a glass of drinking water" },
+    { en: "living", de: "Lebensweise, Wohnen, Leben", satz: "healthy living" }
+  ];
+  const teile = s => [s].concat(s.split(", "));
+  const K = [];
+  W.forEach(w => {
+    K.push({ id: "e:" + w.en, vorne: w.en, hinten: `<span lang="de">${w.de}</span><i>${w.satz}</i>`, kurz: `<span lang="de">${w.de}</span>`,
+      antworten: teile(w.de), eingabe: "text" });
+    K.push({ id: "d:" + w.en, vorne: `<span lang="de">${w.de}</span>`, hinten: `<span>${w.en}</span><i>${w.satz}</i>`, kurz: w.en,
+      antworten: [w.en].concat(w.l || []), eingabe: "text" });
+  });
+  U.kartei({ id: "village-life", titel: "Flashcards: Village life", sprache: "en", runde: 20, karten: () => K });
+})();
+</script>
+</body>
+</html>

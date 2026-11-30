@@ -1,0 +1,68 @@
+<!doctype html>
+<html translate="no" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>What’s wrong?</title>
+<link rel="stylesheet" href="../../../basis/stil.css">
+<style>
+  .anw { display: block; font-size: .85em; color: var(--muted); margin-bottom: 6px; }
+  .satz { display: block; font-size: 1.1em; line-height: 1.6; }
+  .eingabe input.textfeld { flex: 1 1 100%; }
+  .eingabe input.textfeld::placeholder { color: #9A8F80; }
+  .eingabe .knopf { flex: 1 1 auto; }
+  .weg s { color: var(--bad); }
+  .weg b { color: var(--ok); }
+</style>
+</head>
+<body>
+<main class="seite" id="app"></main>
+<script src="../../../basis/kern.js"></script>
+<script>
+(function () {
+  "use strict";
+  /* f = falsch geschriebenes Wort im Satz, r = richtige Schreibweise(n), erste = Anzeige; je Runde jedes Wort höchstens einmal */
+  const AUFG = [
+    { w: "certainly", s: "She will certenly win the race.", f: "certenly", r: ["certainly"] },
+    { w: "lawyer", s: "My neighbour is a loyer in Berlin.", f: "loyer", r: ["lawyer"] },
+    { w: "non-violent", s: "They planned a non-voilent protest in front of the town hall.", f: "non-voilent", r: ["non-violent"] },
+    { w: "break the law", s: "People who brake the law must pay money.", f: "brake", r: ["break", "break the law"] },
+    { w: "prison", s: "He was in prisen for three years.", f: "prisen", r: ["prison"] },
+    { w: "soul", s: "She plays the piano with heart and soull.", f: "soull", r: ["soul"] },
+    { w: "salt", s: "Can you pass me the sallt, please?", f: "sallt", r: ["salt"] },
+    { w: "peaceful", s: "We had a peacefull weekend without any noise.", f: "peacefull", r: ["peaceful"] },
+    { w: "join", s: "You can joyn our team on Friday.", f: "joyn", r: ["join"] },
+    { w: "march", s: "The martch ended in front of the school.", f: "martch", r: ["march"] },
+    { w: "unfortunately", s: "The shop was unfortunatly closed.", f: "unfortunatly", r: ["unfortunately"] },
+    { w: "respect", s: "Please respekt the school rules.", f: "respekt", r: ["respect"] },
+    { w: "religion", s: "We talked about religon in class today.", f: "religon", r: ["religion"] },
+    { w: "extremist", s: "The film is about an extreemist and his plans.", f: "extreemist", r: ["extremist"] }
+  ];
+  let reihe = [], gestartet = false;
+  function neueRunde() {
+    const woerter = U.mische([...new Set(AUFG.map(a => a.w))]).slice(0, 10);
+    reihe = woerter.map(w => U.wahl(AUFG.filter(a => a.w === w)));
+  }
+
+  U.runde({
+    titel: "What’s wrong?",
+    anzahl: 10,
+    sprache: "en",
+    erzeuge(i) {
+      if (i === 0) { if (gestartet || !reihe.length) neueRunde(); gestartet = true; }
+      const a = reihe[i];
+      return {
+        key: a.s, typ: "text",
+        frage: `<span class="anw">One word is wrong. Write it correctly.</span><span class="satz">${U.esc(a.s)}</span>`,
+        hinweis: "correct word", loesung: a.r,
+        weg: `<s>${a.f}</s> → <b>${a.r[0]}</b><br>${U.esc(a.s).replace(a.f, `<b>${a.r[0]}</b>`)}`,
+        kurz: U.esc(a.s), loesungText: a.r[0]
+      };
+    }
+  });
+})();
+</script>
+</body>
+</html>

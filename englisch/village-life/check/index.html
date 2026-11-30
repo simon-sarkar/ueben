@@ -1,0 +1,126 @@
+<!doctype html>
+<html translate="no" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Vocabulary check: Village life</title>
+<link rel="stylesheet" href="../../../basis/stil.css">
+<style>
+  .anw { display: block; font-size: .85em; color: var(--muted); margin-bottom: 6px; }
+  .wort { display: block; font-family: var(--kopf); font-weight: 600; font-size: 1.5em; color: var(--hue); margin: 4px 0 2px; }
+  .de { display: block; font-family: var(--kopf); font-weight: 600; font-size: 1.25em; color: var(--hue); margin-bottom: 6px; }
+  .de small { display: block; font-family: var(--grund); font-weight: 400; font-size: .68em; color: var(--muted); }
+  .satz { display: block; line-height: 1.7; }
+  .luecke { font-family: var(--kopf); color: var(--hue); letter-spacing: -1px; white-space: nowrap; }
+  .stufe { display: inline-block; font-size: .75em; color: var(--muted); margin-bottom: 4px; }
+  .weg i { color: var(--muted); }
+</style>
+</head>
+<body>
+<main class="seite" id="app"></main>
+<script src="../../../basis/kern.js"></script>
+<script>
+(function () {
+  "use strict";
+  /* Vocabulary check (Abschluss der Stunde): 15 Aufgaben zum Antippen + 5 zum Schreiben, leicht und schwer gemischt.
+     leicht: Englisch -> Deutsch, Deutsch -> Englisch; schwer: Wort in den Satz, richtige Schreibweise; schreiben: Wort in den Satz.
+     Beispielsätze selbst geschrieben. */
+  const W = [
+    { en: "teenager", de: "Teenager, Jugendlicher", ab: [["settler", "Siedler, Siedlerin"], ["patient", "Patient, Patientin"], ["tour guide", "Reiseleiter, Reiseleiterin"], ["prince", "Prinz"]],
+      s: "This magazine is for every ___ who loves music and films.", sa: ["crop", "toilet", "machine"], f: ["teenadger", "teanager", "tenager"] },
+    { en: "economy", de: "Wirtschaft", ab: [["pollution", "Verschmutzung"], ["competition", "Wettbewerb"], ["energy", "Energie"], ["medicine", "Medizin"]],
+      s: "When the ___ is strong, many people find jobs.", sa: ["soil", "toilet", "crop"], f: ["econemy", "ekonomy", "economie"] },
+    { en: "to grow", form: "grow", de: "wachsen, anbauen, züchten", ab: [["to break", "brechen, zerbrechen"], ["to solve", "lösen"], ["to enjoy", "mögen, genießen"], ["to lead", "anführen, führen, leiten"]],
+      s: "We ___ tomatoes and herbs in our garden.", sa: ["pollute", "solve", "lead"], f: null },
+    { en: "…-year-old", form: "year-old", de: "…-jährig, … Jahre alt", ab: [["colourful", "bunt"], ["independent", "unabhängig"], ["confident", "selbstbewusst"], ["surprised", "überrascht"]],
+      s: "My little cousin is a six-___ boy.", sa: ["living", "farming", "teenager"], f: null },
+    { en: "farming", de: "Landwirtschaft, Ackerbau", ab: [["pollution", "Verschmutzung"], ["medicine", "Medizin"], ["energy", "Energie"], ["competition", "Wettbewerb"]],
+      s: "My uncle has cows and fields. He loves ___.", sa: ["sanitation", "pollution", "medicine"], f: ["farmming", "farmin", "faming"] },
+    { en: "sustainable", de: "nachhaltig", ab: [["colourful", "bunt"], ["independent", "unabhängig"], ["virtual", "virtuell"], ["confident", "selbstbewusst"]],
+      s: "Wind power is ___ energy. There will always be wind.", sa: ["virtual", "surprised", "disappointed"], f: ["sustanable", "sustainabel", "sustaineble"] },
+    { en: "fertiliser", de: "Dünger", ab: [["waste", "Abfall"], ["coral", "Koralle"], ["rock", "Fels, Stein"], ["medicine", "Medizin"]],
+      s: "Our roses need some ___. Then they will get more flowers.", sa: ["toilet", "economy", "teenager"], f: ["fertilieser", "furtiliser", "fertilicer"] },
+    { en: "crop", de: "Feldfrucht, Ernte", ab: [["rock", "Fels, Stein"], ["coral", "Koralle"], ["list", "Liste"], ["waste", "Abfall"]],
+      s: "The rain came too late, so this year’s ___ was small.", sa: ["toilet", "teenager", "office"], f: ["cropp", "krop", "croop"] },
+    { en: "to damage", form: "damage", de: "beschädigen, schaden", ab: [["to recover", "sich erholen"], ["to begin", "beginnen, anfangen"], ["to enjoy", "mögen, genießen"], ["to solve", "lösen"]],
+      s: "Too much sun can ___ your skin.", sa: ["grow", "solve", "lead"], f: ["to damadge", "to dammage", "to demage"] },
+    { en: "soil", de: "Boden, Erde", ab: [["rock", "Fels, Stein"], ["waste", "Abfall"], ["coral", "Koralle"], ["energy", "Energie"]],
+      s: "Put some ___ into the pot and then plant the flower.", sa: ["economy", "sanitation", "teenager"], f: ["soyl", "soile", "soill"] },
+    { en: "sanitation", de: "sanitäre Anlagen", ab: [["pollution", "Verschmutzung"], ["competition", "Wettbewerb"], ["appointment", "Termin"], ["department", "Abteilung"]],
+      s: "Without good ___, dirty water makes many people ill.", sa: ["farming", "economy", "fertiliser"], f: ["sanitaition", "sanetation", "sanitasion"] },
+    { en: "toilet", de: "Toilette", ab: [["pharmacy", "Apotheke"], ["office", "Büro"], ["department", "Abteilung"], ["slum", "Slum, Elendsviertel"]],
+      s: "Excuse me, where is the ___? I need to wash my hands.", sa: ["soil", "crop", "economy"], f: ["toilett", "toilete", "toylet"] },
+    { en: "to pollute", form: "pollute", de: "verschmutzen", ab: [["to recover", "sich erholen"], ["to hurt", "verletzen, wehtun"], ["to break", "brechen, zerbrechen"], ["to make", "herstellen"]],
+      s: "Old ships often ___ the sea with oil.", sa: ["grow", "solve", "enjoy"], f: ["to polute", "to pollut", "to poloute"] },
+    { en: "drinking water", de: "Trinkwasser", ab: [["oil spill", "Ölteppich"], ["climate change", "Klimawandel"], ["assembly line", "Fließband"], ["medical record", "Krankenakte"]],
+      s: "Hikers must carry enough ___ because there are no shops in the mountains.", sa: ["climate change", "economy", "fertiliser"], f: ["drinkin water", "drinking watter", "dringing water"] },
+    { en: "living", de: "Lebensweise, Wohnen, Leben", ab: [["danger", "Gefahr"], ["task", "Aufgabe, Auftrag"], ["list", "Liste"], ["waste", "Abfall"]],
+      s: "People who like country ___ enjoy the quiet and the fresh air.", sa: ["economy", "sanitation", "fertiliser"], f: null }
+  ];
+  const form = w => w.form || w.en;
+  const LUECKE = `<span class="luecke" aria-label="gap">____________</span>`;
+  const muster = w => w.split(" ").map(t => t.split("").map((c, i) => i === 0 || c === "-" ? c : "_").join(" ")).join("   ");
+  const leicht = `<span class="stufe">★</span>`, schwer = `<span class="stufe">★★</span>`;
+
+  /* leicht: Englisch -> Deutsch */
+  function enDe(w) {
+    const opt = U.mische([[w.en, w.de]].concat(U.mische(w.ab).slice(0, 3)));
+    return { key: "e" + w.en, typ: "wahl", frage: `${leicht}<span class="anw">Choose the German word.</span><span class="wort">${w.en}</span>`,
+      optionen: opt.map(o => o[1]), richtig: opt.findIndex(o => o[0] === w.en), weg: `<b>${w.en}</b> – ${w.de}`, kurz: w.en };
+  }
+  /* leicht: Deutsch -> Englisch */
+  function deEn(w) {
+    const opt = U.mische([[w.en, w.de]].concat(U.mische(w.ab).slice(0, 3)));
+    return { key: "d" + w.en, typ: "wahl", frage: `${leicht}<span class="anw">Choose the English word.</span><span class="wort" lang="de">${w.de}</span>`,
+      optionen: opt.map(o => o[0]), richtig: opt.findIndex(o => o[0] === w.en), weg: `<b>${w.en}</b> – ${w.de}`, kurz: `<span lang="de">${w.de}</span>` };
+  }
+  /* schwer: welches Wort passt in den Satz (sa = feste Ablenker je Satz, damit nie ein zweites Wort passt) */
+  function satz(w) {
+    const opt = U.mische([form(w)].concat(w.sa));
+    return { key: "s" + w.en, typ: "wahl", frage: `${schwer}<span class="anw">Which word fits?</span><span class="satz">${U.esc(w.s).replace("___", LUECKE)}</span>`,
+      optionen: opt, richtig: opt.indexOf(form(w)), spalten: 2, weg: U.esc(w.s).replace("___", `<b>${form(w)}</b>`),
+      kurz: U.esc(w.s).replace("___", "____________") };
+  }
+  /* schwer: richtige Schreibweise */
+  function schreibweise(w) {
+    const opt = U.mische([w.en].concat(w.f));
+    return { key: "r" + w.en, typ: "wahl", frage: `${schwer}<span class="anw">Which spelling is correct?</span><span class="wort" lang="de">${w.de}</span>`,
+      optionen: opt, richtig: opt.indexOf(w.en), spalten: 2, weg: `<b>${w.en}</b>`, kurz: `<span lang="de">${w.de}</span>` };
+  }
+  /* schreiben: Wort in den Satz, Anfangsbuchstabe als Hilfe */
+  function schreiben(w) {
+    const l = form(w), zwei = ["", "", "two words", "three words"][l.split(" ").length] || "";
+    return { key: "w" + w.en, typ: "text",
+      frage: `${schwer}<span class="anw">Write the English word.</span><span class="de" lang="de">${w.de}${zwei ? `<small lang="en">${zwei}</small>` : ""}</span>` +
+        `<span class="satz">${U.esc(w.s).replace("___", LUECKE)}</span>`,
+      hinweis: muster(l), loesung: [l],
+      weg: U.esc(w.s).replace("___", `<b>${l}</b>`), kurz: `<span lang="de">${w.de}</span>: ${U.esc(w.s).replace("___", "____________")}` };
+  }
+
+  /* Runde: 4 enDe + 4 deEn + 4 satz + 3 schreibweise + 5 schreiben = 20; ein Wort nie zweimal in derselben Art,
+     schwere Arten (satz, schreibweise, schreiben) je Wort höchstens einmal */
+  let plan = [], gestartet = false;
+  function neueRunde() {
+    const a = U.mische(W), b = U.mische(W);
+    const sw = U.mische(W.filter(w => w.f)).slice(0, 3), rest = U.mische(W.filter(w => sw.indexOf(w) < 0));
+    const auf = [].concat(a.slice(0, 4).map(enDe), b.slice(0, 4).map(deEn),
+      sw.map(schreibweise), rest.slice(0, 4).map(satz), rest.slice(4, 9).map(schreiben));
+    plan = U.mische(auf);
+  }
+
+  U.runde({
+    titel: "Vocabulary check",
+    anzahl: 20,
+    sprache: "en",
+    erzeuge(i) {
+      if (i === 0 && (gestartet || !plan.length)) neueRunde();
+      gestartet = true;
+      return plan[i];
+    }
+  });
+})();
+</script>
+</body>
+</html>

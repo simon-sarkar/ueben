@@ -1,0 +1,68 @@
+<!doctype html>
+<html translate="no" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>What’s wrong?</title>
+<link rel="stylesheet" href="../../../basis/stil.css">
+<style>
+  .anw { display: block; font-size: .85em; color: var(--muted); margin-bottom: 6px; }
+  .satz { display: block; font-size: 1.1em; line-height: 1.6; }
+  .eingabe input.textfeld { flex: 1 1 100%; }
+  .eingabe input.textfeld::placeholder { color: #9A8F80; }
+  .eingabe .knopf { flex: 1 1 auto; }
+  .weg s { color: var(--bad); }
+  .weg b { color: var(--ok); }
+</style>
+</head>
+<body>
+<main class="seite" id="app"></main>
+<script src="../../../basis/kern.js"></script>
+<script>
+(function () {
+  "use strict";
+  /* f = falsch geschriebenes Wort im Satz, r = richtige Schreibweise(n), erste = Anzeige; je Runde jedes Wort höchstens einmal */
+  const AUFG = [
+    { w: "teenager", s: "Every teenadger in my class has a phone.", f: "teenadger", r: ["teenager"] },
+    { w: "economy", s: "Tourism is important for the econemy of Spain.", f: "econemy", r: ["economy"] },
+    { w: "grow", s: "Bananas don’t grov in Germany.", f: "grov", r: ["grow"] },
+    { w: "farming", s: "My grandfather knows a lot about farmming.", f: "farmming", r: ["farming"] },
+    { w: "sustainable", s: "We need sustanable ideas for our school.", f: "sustanable", r: ["sustainable"] },
+    { w: "fertiliser", s: "The farmer bought ten bags of fertilieser.", f: "fertilieser", r: ["fertiliser"] },
+    { w: "crop", s: "Cotton is a cropp that needs a lot of water.", f: "cropp", r: ["crop"] },
+    { w: "damage", s: "Salt water can dammage your phone.", f: "dammage", r: ["damage"] },
+    { w: "soil", s: "Worms live in the soyl.", f: "soyl", r: ["soil"] },
+    { w: "sanitation", s: "The new houses have good sanitaition.", f: "sanitaition", r: ["sanitation"] },
+    { w: "toilet", s: "The toilett is at the end of the corridor.", f: "toilett", r: ["toilet"] },
+    { w: "pollute", s: "Factories must not polute the river.", f: "polute", r: ["pollute"] },
+    { w: "drinking water", s: "Please bring enough drinking watter for the trip.", f: "watter", r: ["water", "drinking water"] },
+    { w: "living", s: "Healthy livving means sport and good food.", f: "livving", r: ["living"] }
+  ];
+  let reihe = [], gestartet = false;
+  function neueRunde() {
+    const woerter = U.mische([...new Set(AUFG.map(a => a.w))]).slice(0, 10);
+    reihe = woerter.map(w => U.wahl(AUFG.filter(a => a.w === w)));
+  }
+
+  U.runde({
+    titel: "What’s wrong?",
+    anzahl: 10,
+    sprache: "en",
+    erzeuge(i) {
+      if (i === 0) { if (gestartet || !reihe.length) neueRunde(); gestartet = true; }
+      const a = reihe[i];
+      return {
+        key: a.s, typ: "text",
+        frage: `<span class="anw">One word is wrong. Write it correctly.</span><span class="satz">${U.esc(a.s)}</span>`,
+        hinweis: "correct word", loesung: a.r,
+        weg: `<s>${a.f}</s> → <b>${a.r[0]}</b><br>${U.esc(a.s).replace(a.f, `<b>${a.r[0]}</b>`)}`,
+        kurz: U.esc(a.s), loesungText: a.r[0]
+      };
+    }
+  });
+})();
+</script>
+</body>
+</html>

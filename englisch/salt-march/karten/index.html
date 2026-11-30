@@ -1,0 +1,48 @@
+<!doctype html>
+<html translate="no" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Flashcards: Gandhi and the Salt March</title>
+<link rel="stylesheet" href="../../../basis/stil.css">
+</head>
+<body data-zufall="frei">
+<main class="seite" id="app"></main>
+<script src="../../../basis/kern.js"></script>
+<script src="../../../basis/kartei.js"></script>
+<script>
+(function () {
+  "use strict";
+  /* je Wort zwei Karten: Englisch → Deutsch und Deutsch → Englisch; l = zusätzlich erlaubte Antworten beim Tippen */
+  const W = [
+    { en: "certainly", de: "auf jeden Fall, offensichtlich, sicher", satz: "She will certainly come." },
+    { en: "lawyer", de: "Anwalt, Jurist", satz: "to ask a lawyer for help" },
+    { en: "non-violent", de: "friedlich, gewaltfrei", satz: "non-violent ways to change things", l: ["nonviolent"] },
+    { en: "to break the law", de: "gegen das Gesetz verstoßen", satz: "Thieves break the law.", l: ["break the law"] },
+    { en: "prison", de: "Gefängnis", satz: "five years in prison" },
+    { en: "soul", de: "Seele", satz: "body and soul" },
+    { en: "salt", de: "Salz", satz: "salt and pepper" },
+    { en: "peaceful", de: "friedlich", satz: "a peaceful morning" },
+    { en: "to join", de: "sich anschließen, beitreten", satz: "to join a club", l: ["join"] },
+    { en: "march", de: "Marsch, Kundgebung", satz: "a march through the city" },
+    { en: "unfortunately", de: "leider, unglücklicherweise", satz: "Unfortunately, I can’t come." },
+    { en: "Hindu", de: "Hindu, hinduistisch", satz: "a Hindu temple" },
+    { en: "to respect", de: "respektieren", satz: "to respect the rules", l: ["respect"] },
+    { en: "religion", de: "Religion", satz: "the religions of the world" },
+    { en: "extremist", de: "Extremist", satz: "a dangerous extremist" }
+  ];
+  const teile = s => [s].concat(s.split(", "));
+  const K = [];
+  W.forEach(w => {
+    K.push({ id: "e:" + w.en, vorne: w.en, hinten: `<span lang="de">${w.de}</span><i>${w.satz}</i>`, kurz: `<span lang="de">${w.de}</span>`,
+      antworten: teile(w.de), eingabe: "text" });
+    K.push({ id: "d:" + w.en, vorne: `<span lang="de">${w.de}</span>`, hinten: `<span>${w.en}</span><i>${w.satz}</i>`, kurz: w.en,
+      antworten: [w.en].concat(w.l || []), eingabe: "text" });
+  });
+  U.kartei({ id: "salt-march", titel: "Flashcards: Gandhi and the Salt March", sprache: "en", runde: 20, karten: () => K });
+})();
+</script>
+</body>
+</html>
